@@ -1,0 +1,18 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept: ['*/*']
+      Accept-Encoding: ['gzip, deflate']
+      User-Agent: [Python/aiohttp]
+    method: GET
+    uri: https://catfact.ninja/fact
+  response:
+    body:
+      string: '{"fact": "A group of cats is called a clowder.", "length": 38}'
+    headers:
+      Content-Type: [application/json]
+    status:
+      code: 200
+      message: OK
+version: 1
