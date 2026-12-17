@@ -1,8 +1,13 @@
 # catfact-demo-service
 
+[![test](https://github.com/andy-takker/catfact-demo-service/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/andy-takker/catfact-demo-service/actions/workflows/test.yml?query=branch%3Amain)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 A small FastAPI service that integrates with [catfact.ninja](https://catfact.ninja/) and demonstrates **five different ways** to test the integration — from the cheapest mock to the most realistic real-HTTP setup.
 
-**Companion to the article:** _"Как тестировать внешние API в Python: от DI-мока до настоящего HTTP-сервера"_ — link will appear after publish.
+**Companion to the article (in Russian):** [«Почему ваши моки не ловят реальные баги?»](https://habr.com/ru/articles/1034864/). The code exactly as described in the article is tagged [`v1.0-article`](https://github.com/andy-takker/catfact-demo-service/tree/v1.0-article).
+
+The most realistic level uses [`asyncly.srvmocker`](https://github.com/andy-takker/asyncly) — a real aiohttp test server in the same event loop. The anchor scenario "upstream returns 503, 503, 200 → the client retries, returns a fresh fact and caches it" is [`test_anchor__retry_503_503_200__returns_fresh_and_caches`](tests/presentors/rest/api/v1/catfact/test_level5_srvmocker.py).
 
 ## Why this repo exists
 
@@ -110,3 +115,7 @@ tests/
 ```
 
 Read the article for the full walkthrough.
+
+## License
+
+[MIT](./LICENSE)
